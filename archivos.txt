@@ -1,0 +1,55 @@
+
+archivo = "datos.txt"
+
+while True:
+    print("\nMENU")
+    print("1. Crear archivo")
+    print("2. Guardar registro")
+    print("3. Leer archivo")
+    print("4. Actualizar nombre")
+    print("5. Cerrar")
+
+    opcion = input("Elige una opcion: ")
+
+    if opcion == "1":
+        with open (archivo, "w" ) as f:
+            pass
+        print("archivo creado correctamente")
+
+    elif opcion == "2":
+        nombre = input("NOMBRE: ")
+        matricula= input("MATRICULA: ")
+        correo = input("CORREO: ")
+        numero = input("NUMERO: ")
+
+        with open (archivo, "a") as f:
+            f.write ("NOMBRE:" + nombre + "\n\n")
+            f.write ("MATRICULA:" + matricula + "\n\n")
+            f.write ("CORREO:" + correo + "\n\n" )
+            f.write ("NUMERO:" + numero +  "\n\n")
+        print("///////////REGISTRO GUARDADO//////////////")
+
+    elif opcion == "3":
+        with open (archivo, "r") as f:
+             print("////////////////CONTENIDO DEL ARCHIVO////////////////")
+             print(f.read())
+
+    elif opcion == "4":
+        buscar = input ("nombre a busar:")
+        nuevo = input("nuevo nombre: ")
+        with open(archivo, "r") as f:
+            texto = f.read()
+
+        texto = texto.replace("NOMBRE:" + buscar, "NOMBRE:" + nuevo)
+
+        with open(archivo, "w") as f:
+            f.write(texto)
+
+        print("Nombre actualizado")
+
+    elif opcion == "5":
+        print("programa cerrado")
+
+        break
+    else:
+        print("opcion invalida")
